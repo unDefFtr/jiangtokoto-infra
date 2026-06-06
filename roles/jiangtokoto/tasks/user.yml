@@ -1,0 +1,26 @@
+---
+- name: Create jiangtokoto system user
+  user:
+    name: "{{ jiangtokoto_user }}"
+    system: yes
+    shell: /usr/sbin/nologin
+    create_home: no
+
+- name: Create data directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ jiangtokoto_user }}"
+    group: "{{ jiangtokoto_user }}"
+    mode: "0755"
+  loop:
+    - "{{ jiangtokoto_data_dir }}/assets/memes"
+    - "{{ jiangtokoto_log_dir }}"
+
+- name: Create config directory
+  file:
+    path: "{{ jiangtokoto_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"

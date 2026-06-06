@@ -1,0 +1,33 @@
+# 服务器配置 Server Configuration
+server:
+  host: "0.0.0.0"
+  port: {{ jiangtokoto_port }}
+  proxy:
+    enabled: true
+    ip_header: "x-forwarded-for"
+
+# 日志配置 Logging Configuration
+logging:
+  directory: "{{ jiangtokoto_log_dir }}"
+  file_prefix: "jiangtokoto"
+  level: "info"
+
+# 存储配置 Storage Configuration
+storage:
+  memes_dir: "{{ jiangtokoto_data_dir }}/assets/jiangtokoto-images/images"
+
+# 缓存配置 Cache Configuration
+cache:
+  max_size: 500
+  ttl_secs: 1800
+
+# Swagger UI 配置 Swagger UI Configuration
+swagger:
+  title: "Jiangtokoto Server API"
+  description: "表情包服务器API文档"
+  version: "1.0.0"
+  endpoint: "/swagger-ui"
+  contact_name: "API Support"
+  contact_email: "support@example.com"
+  server_url: "https://{{ jiangtokoto_domain }}"
+  server_description: "生产服务器"

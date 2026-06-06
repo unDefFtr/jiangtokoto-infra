@@ -1,0 +1,7 @@
+---
+- name: Deploy Jiangtokoto Server
+  hosts: all
+  become: yes
+
+  roles:
+    - jiangtokoto

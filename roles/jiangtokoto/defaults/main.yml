@@ -1,0 +1,20 @@
+---
+# jiangtokoto-server
+jiangtokoto_repo_url: "https://github.com/unDefFtr/jiangtokoto-server"
+jiangtokoto_repo_path: "/opt/jiangtokoto-server"
+jiangtokoto_user: "jiangtokoto"
+jiangtokoto_data_dir: "/var/lib/jiangtokoto"
+jiangtokoto_config_dir: "/etc/jiangtokoto"
+jiangtokoto_log_dir: "/var/log/jiangtokoto"
+jiangtokoto_port: 3000
+jiangtokoto_domain: "api.jiangtokoto.cn"
+
+# github-sync
+github_sync_repo_url: "https://github.com/unDefFtr/github-sync"
+github_sync_repo_path: "/opt/github-sync"
+github_sync_port: 3001
+github_sync_webhook_secret: "{{ vault_github_sync_webhook_secret }}"
+
+# jiangtokoto-images
+jiangtokoto_images_repo_url: "https://github.com/unDefFtr/jiangtokoto-images"
+jiangtokoto_images_path: "/var/lib/jiangtokoto/assets/jiangtokoto-images"

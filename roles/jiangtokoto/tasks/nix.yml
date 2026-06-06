@@ -1,0 +1,16 @@
+---
+- name: Check if Nix is installed
+  stat:
+    path: /nix/store
+  register: nix_store
+
+- name: Install Nix (Determinate Systems)
+  shell: |
+    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install --no-confirm
+  when: not nix_store.stat.exists
+
+- name: Ensure Nix daemon is running
+  systemd:
+    name: nix-daemon
+    state: started
+    enabled: yes

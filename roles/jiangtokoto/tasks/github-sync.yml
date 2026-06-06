@@ -1,0 +1,60 @@
+---
+- name: Clone github-sync repository
+  git:
+    repo: "{{ github_sync_repo_url }}"
+    dest: "{{ github_sync_repo_path }}"
+    version: main
+    update: yes
+
+- name: Build github-sync with Nix
+  shell:
+    cmd: |
+      . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+      nix build --out-link result
+    chdir: "{{ github_sync_repo_path }}"
+  environment:
+    NIX_CONFIG: "experimental-features = nix-command flakes"
+
+- name: Sync jiangtokoto-images repository
+  shell: |
+    if [ -d "{{ jiangtokoto_images_path }}/.git" ]; then
+      cd "{{ jiangtokoto_images_path }}"
+      git fetch origin
+      git checkout main
+      git reset --hard origin/main
+    else
+      rm -rf "{{ jiangtokoto_images_path }}"
+      git clone --branch main "{{ jiangtokoto_images_repo_url }}" "{{ jiangtokoto_images_path }}"
+    fi
+
+- name: Ensure images directory ownership
+  file:
+    path: "{{ jiangtokoto_images_path }}"
+    owner: "{{ jiangtokoto_user }}"
+    group: "{{ jiangtokoto_user }}"
+    recurse: yes
+
+- name: Deploy github-sync configuration
+  template:
+    src: github-sync-config.yml.j2
+    dest: "{{ jiangtokoto_config_dir }}/github-sync.yml"
+    owner: root
+    group: "{{ jiangtokoto_user }}"
+    mode: "0640"
+  notify: restart github-sync
+
+- name: Deploy github-sync systemd service
+  template:
+    src: github-sync.service.j2
+    dest: /etc/systemd/system/github-sync.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: restart github-sync
+
+- name: Enable and start github-sync
+  systemd:
+    name: github-sync
+    enabled: yes
+    state: started
+    daemon_reload: yes
