@@ -26,13 +26,9 @@
       rm -rf "{{ jiangtokoto_images_path }}"
       git clone --branch main "{{ jiangtokoto_images_repo_url }}" "{{ jiangtokoto_images_path }}"
     fi
-
-- name: Ensure images directory ownership
-  file:
-    path: "{{ jiangtokoto_images_path }}"
-    owner: "{{ jiangtokoto_user }}"
-    group: "{{ jiangtokoto_user }}"
-    recurse: yes
+  become_user: "{{ jiangtokoto_user }}"
+  environment:
+    HOME: "{{ jiangtokoto_data_dir }}"
 
 - name: Deploy github-sync configuration
   template:

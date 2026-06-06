@@ -1,0 +1,19 @@
+---
+- name: Ensure infra docs directory
+  file:
+    path: /opt/infra
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy infrastructure documentation
+  copy:
+    src: "infra-docs/{{ item }}"
+    dest: "/opt/infra/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - ARCHITECTURE.md
+    - RECOVERY.md

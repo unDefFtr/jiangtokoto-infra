@@ -22,3 +22,6 @@
 
 - name: Deploy Caddy reverse proxy
   include_tasks: caddy.yml
+
+- name: Deploy documentation
+  include_tasks: docs.yml
