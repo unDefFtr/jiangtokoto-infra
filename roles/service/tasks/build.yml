@@ -1,8 +1,8 @@
 ---
 - name: Clone or update repository
   git:
-    repo: "{{ jiangtokoto_repo_url }}"
-    dest: "{{ jiangtokoto_repo_path }}"
+    repo: "{{ service.repo }}"
+    dest: "{{ service_repo_path }}"
     version: main
     update: yes
 
@@ -11,6 +11,6 @@
     cmd: |
       . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
       nix build --out-link result
-    chdir: "{{ jiangtokoto_repo_path }}"
+    chdir: "{{ service_repo_path }}"
   environment:
     NIX_CONFIG: "experimental-features = nix-command flakes"

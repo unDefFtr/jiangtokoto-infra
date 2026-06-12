@@ -1,10 +1,4 @@
 ---
-- name: restart jiangtokoto
-  systemd:
-    name: jiangtokoto
-    state: restarted
-    daemon_reload: yes
-
 - name: restart github-sync
   systemd:
     name: github-sync

@@ -1,9 +1,0 @@
----
-- name: Deploy configuration file
-  template:
-    src: config.yml.j2
-    dest: "{{ jiangtokoto_config_dir }}/config.yml"
-    owner: root
-    group: "{{ jiangtokoto_user }}"
-    mode: "0640"
-  notify: restart jiangtokoto

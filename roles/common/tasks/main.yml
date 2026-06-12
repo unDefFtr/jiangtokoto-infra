@@ -1,0 +1,15 @@
+---
+- name: Prepare system
+  include_tasks: system.yml
+
+- name: Install Nix
+  include_tasks: nix.yml
+
+- name: Install Caddy
+  include_tasks: caddy-install.yml
+
+- name: Install github-sync
+  include_tasks: github-sync-install.yml
+
+- name: Deploy documentation
+  include_tasks: docs.yml

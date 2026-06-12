@@ -28,18 +28,3 @@
     name: caddy
     state: present
     update_cache: yes
-
-- name: Deploy Caddyfile
-  template:
-    src: Caddyfile.j2
-    dest: /etc/caddy/Caddyfile
-    owner: root
-    group: root
-    mode: "0644"
-  notify: reload caddy
-
-- name: Enable and start Caddy
-  systemd:
-    name: caddy
-    enabled: yes
-    state: started

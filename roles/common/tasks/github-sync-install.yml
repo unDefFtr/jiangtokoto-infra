@@ -1,0 +1,24 @@
+---
+- name: Clone github-sync repository
+  git:
+    repo: "{{ github_sync_repo_url }}"
+    dest: "{{ github_sync_repo_path }}"
+    version: main
+    update: yes
+
+- name: Build github-sync with Nix
+  shell:
+    cmd: |
+      . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+      nix build --out-link result
+    chdir: "{{ github_sync_repo_path }}"
+  environment:
+    NIX_CONFIG: "experimental-features = nix-command flakes"
+
+- name: Create github-sync log directory
+  file:
+    path: "{{ github_sync_log_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"

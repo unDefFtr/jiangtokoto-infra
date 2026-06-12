@@ -1,0 +1,17 @@
+server:
+  host: "127.0.0.1"
+  port: {{ github_sync_port }}
+
+webhooks:
+{% for svc in services if svc.github_sync is defined and svc.github_sync.enabled %}
+  - name: "{{ svc.name }}"
+    path: "{{ svc.github_sync.webhook_path }}"
+    secret: "{{ svc.github_sync.webhook_secret }}"
+    repo_path: "{{ svc.github_sync.image_path }}"
+    allowed_branches: ["main"]
+{% endfor %}
+
+logging:
+  level: "info"
+  directory: "{{ github_sync_log_dir }}"
+  file_prefix: "github-sync"

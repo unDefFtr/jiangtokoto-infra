@@ -1,0 +1,29 @@
+---
+- name: "Sync {{ service.name }} image repository"
+  shell: |
+    if [ -d "{{ item.path }}/.git" ]; then
+      cd "{{ item.path }}"
+      git fetch origin
+      git checkout main
+      git reset --hard origin/main
+    else
+      rm -rf "{{ item.path }}"
+      git clone --branch main "{{ item.url }}" "{{ item.path }}"
+    fi
+  become_user: "{{ service.image_sync_user | default(service_image_sync_user) }}"
+  environment:
+    HOME: "{{ service_data_dir }}"
+  loop:
+    - url: "{{ service.github_sync.image_repo_url }}"
+      path: "{{ service.github_sync.image_path }}"
+  loop_control:
+    loop_var: item
+    label: "{{ item.path }}"
+
+- name: "Set ownership of image repository"
+  file:
+    path: "{{ service.github_sync.image_path }}"
+    owner: "{{ service.image_sync_user | default(service_image_sync_user) }}"
+    group: "{{ service.image_sync_user | default(service_image_sync_user) }}"
+    recurse: yes
+    state: directory

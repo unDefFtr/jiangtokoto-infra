@@ -1,0 +1,20 @@
+---
+- name: Build application
+  include_tasks: build.yml
+  when: service.deploy_server | default(service_deploy)
+
+- name: Setup user and directories
+  include_tasks: user.yml
+  when: service.deploy_server | default(service_deploy)
+
+- name: Deploy configuration
+  include_tasks: config.yml
+  when: service.deploy_server | default(service_deploy)
+
+- name: Deploy systemd service
+  include_tasks: service.yml
+  when: service.deploy_server | default(service_deploy)
+
+- name: Clone image repository
+  include_tasks: image-repo.yml
+  when: service.github_sync is defined and service.github_sync.enabled | default(false)

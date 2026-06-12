@@ -1,6 +1,0 @@
-{{ jiangtokoto_domain }} {
-    handle /webhook/* {
-        reverse_proxy localhost:{{ github_sync_port }}
-    }
-    reverse_proxy localhost:{{ jiangtokoto_port }}
-}

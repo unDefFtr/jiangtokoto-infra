@@ -1,0 +1,27 @@
+services:
+  - name: jiangtokoto
+    domain: api.jiangtokoto.cn
+    port: 3000
+    repo: https://github.com/unDefFtr/jiangtokoto-server
+    binary: jiangtokoto-server
+    env_config_key: JIANGTOKOTO_CONFIG
+    github_sync:
+      enabled: true
+      webhook_path: images
+      webhook_secret: "{{ vault_jiangtokoto_webhook_secret }}"
+      image_repo_url: https://github.com/unDefFtr/jiangtokoto-images
+      image_path: /var/lib/jiangtokoto/assets/jiangtokoto-images
+
+  - name: classisland-hub
+    domain: cihub.8693.world
+    port: 3002
+    repo: https://github.com/unDefFtr/jiangtokoto-server
+    binary: jiangtokoto-server
+    env_config_key: JIANGTOKOTO_CONFIG
+    config_template: "jiangtokoto/config.yml.j2"
+    github_sync:
+      enabled: true
+      webhook_path: classisland-hub
+      webhook_secret: "{{ vault_classisland_hub_webhook_secret }}"
+      image_repo_url: https://github.com/ClassIsland/classisland-hub
+      image_path: /var/lib/classisland-hub/assets/classisland-hub

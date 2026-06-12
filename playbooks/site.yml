@@ -1,7 +1,29 @@
 ---
-- name: Deploy Jiangtokoto Server
+- name: Prepare infrastructure
   hosts: all
   become: yes
 
   roles:
-    - jiangtokoto
+    - common
+
+- name: Deploy services
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Deploy each service
+      include_role:
+        name: service
+      loop: "{{ services }}"
+      loop_control:
+        loop_var: service
+
+- name: Configure shared services
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Aggregate and deploy shared configs
+      include_role:
+        name: common
+        tasks_from: configure.yml

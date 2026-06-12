@@ -1,0 +1,16 @@
+---
+- name: Deploy systemd service unit
+  template:
+    src: service.service.j2
+    dest: "/etc/systemd/system/{{ service.name }}.service"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: "restart {{ service.name }}"
+
+- name: "Enable and start {{ service.name }}"
+  systemd:
+    name: "{{ service.name }}"
+    enabled: yes
+    state: started
+    daemon_reload: yes

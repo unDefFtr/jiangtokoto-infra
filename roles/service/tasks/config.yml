@@ -1,0 +1,9 @@
+---
+- name: Deploy configuration file
+  template:
+    src: "{{ service.config_template | default(service_config_template) }}"
+    dest: "{{ service_config_dir }}/config.yml"
+    owner: root
+    group: "{{ service.name }}"
+    mode: "0640"
+  notify: "restart {{ service.name }}"

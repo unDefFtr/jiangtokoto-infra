@@ -1,0 +1,6 @@
+---
+# github-sync (single shared instance)
+github_sync_repo_url: "https://github.com/unDefFtr/github-sync"
+github_sync_repo_path: "/opt/github-sync"
+github_sync_port: 3001
+github_sync_log_dir: "/var/log/github-sync"

@@ -1,0 +1,26 @@
+[Unit]
+Description=GitHub Webhook Sync
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/github-sync
+Environment=CONFIG_PATH=/etc/github-sync/config.yml
+ExecStart={{ github_sync_repo_path }}/result/bin/github-sync
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths={{ github_sync_log_dir }}
+{% for svc in services if svc.github_sync is defined and svc.github_sync.enabled %}
+ReadWritePaths={{ svc.github_sync.image_path }}
+{% endfor %}
+ReadOnlyPaths=/etc/github-sync
+
+[Install]
+WantedBy=multi-user.target

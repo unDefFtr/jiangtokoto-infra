@@ -1,0 +1,26 @@
+---
+- name: "Create {{ service.name }} system user"
+  user:
+    name: "{{ service.name }}"
+    system: yes
+    shell: /usr/sbin/nologin
+    create_home: no
+
+- name: Create data directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ service.name }}"
+    group: "{{ service.name }}"
+    mode: "0755"
+  loop:
+    - "{{ service_data_dir }}"
+    - "{{ service_log_dir }}"
+
+- name: Create config directory
+  file:
+    path: "{{ service_config_dir }}"
+    state: directory
+    owner: root
+    group: "{{ service.name }}"
+    mode: "0750"

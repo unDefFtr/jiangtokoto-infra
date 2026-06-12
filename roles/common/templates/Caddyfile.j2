@@ -1,0 +1,8 @@
+{% for svc in services %}
+{{ svc.domain }} {
+    handle /webhook/* {
+        reverse_proxy localhost:{{ github_sync_port }}
+    }
+    reverse_proxy localhost:{{ svc.port }}
+}
+{% endfor %}
