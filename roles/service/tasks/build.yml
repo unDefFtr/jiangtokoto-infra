@@ -5,6 +5,7 @@
     dest: "{{ service_repo_path }}"
     version: main
     update: yes
+  when: service.deploy_method | default(service_deploy_method) == 'nix'
 
 - name: Build binary with Nix Flake
   shell:
@@ -14,3 +15,10 @@
     chdir: "{{ service_repo_path }}"
   environment:
     NIX_CONFIG: "experimental-features = nix-command flakes"
+  when: service.deploy_method | default(service_deploy_method) == 'nix'
+
+- name: Install apt package
+  apt:
+    name: "{{ service.apt_package }}"
+    state: present
+  when: service.deploy_method | default(service_deploy_method) == 'apt'

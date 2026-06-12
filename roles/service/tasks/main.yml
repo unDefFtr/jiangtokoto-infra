@@ -1,15 +1,19 @@
 ---
-- name: Build application
+- name: Build or install
   include_tasks: build.yml
   when: service.deploy_server | default(service_deploy)
 
 - name: Setup user and directories
   include_tasks: user.yml
-  when: service.deploy_server | default(service_deploy)
+  when:
+    - service.deploy_server | default(service_deploy)
+    - service.deploy_method | default(service_deploy_method) == 'nix'
 
 - name: Deploy configuration
   include_tasks: config.yml
-  when: service.deploy_server | default(service_deploy)
+  when:
+    - service.deploy_server | default(service_deploy)
+    - service.deploy_method | default(service_deploy_method) == 'nix'
 
 - name: Deploy systemd service
   include_tasks: service.yml

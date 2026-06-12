@@ -5,7 +5,8 @@ service_config_dir: "/etc/{{ service.name }}"
 service_log_dir: "/var/log/{{ service.name }}"
 service_repo_path: "/opt/{{ service.name }}"
 service_port: 3000
-service_build_method: "nix"
+service_deploy_method: "nix"
 service_config_template: "{{ service.name }}/config.yml.j2"
 service_deploy: true
 service_image_sync_user: "{{ service.name }}"
+service_systemd_service: "{{ service.name }}"

@@ -7,10 +7,11 @@
     group: root
     mode: "0644"
   notify: "restart {{ service.name }}"
+  when: service.deploy_method | default(service_deploy_method) != 'apt'
 
 - name: "Enable and start {{ service.name }}"
   systemd:
-    name: "{{ service.name }}"
+    name: "{{ service.systemd_service | default(service_systemd_service) }}"
     enabled: yes
     state: started
     daemon_reload: yes

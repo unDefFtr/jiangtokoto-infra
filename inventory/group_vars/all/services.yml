@@ -25,3 +25,10 @@ services:
       webhook_secret: "{{ vault_classisland_hub_webhook_secret }}"
       image_repo_url: https://github.com/ClassIsland/classisland-hub
       image_path: /var/lib/classisland-hub/assets/classisland-hub
+
+  - name: node-exporter
+    domain: metrics.jiangtokoto.cn
+    port: 9100
+    deploy_method: apt
+    apt_package: prometheus-node-exporter
+    systemd_service: prometheus-node-exporter
